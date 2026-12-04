@@ -47,4 +47,33 @@ public class VehiculeController {
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
     }
-}
+
+    // Scenario 1
+    @GetMapping("/marque/{marque}")
+    public java.util.List<Vehicule> parMarque(@PathVariable String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    // Scenario 5
+    @GetMapping("/marque-contient/{chaine}")
+    public java.util.List<Vehicule> marqueContient(@PathVariable String chaine) {
+        return vehiculeService.rechercherMarqueContenant(chaine);
+    }
+
+    // Scenario 8
+    @GetMapping("/tarif-superieur/{tarif}")
+    public java.util.List<Vehicule> tarifSuperieur(@PathVariable java.math.BigDecimal tarif) {
+        return vehiculeService.rechercherTarifSuperieur(tarif);
+    }
+
+    // Scenario 11
+    @GetMapping("/marque/{marque}/statut/{statut}")
+    public java.util.List<Vehicule> parMarqueEtStatut(@PathVariable String marque, @PathVariable com.serinity.autoloc.entities.enums.StatutVehicule statut) {
+        return vehiculeService.rechercherParMarqueEtStatut(marque, statut);
+    }
+
+    // Scenario 17
+    @GetMapping("/statut/{statut}/tri-tarif")
+    public java.util.List<Vehicule> statutTriesParTarif(@PathVariable com.serinity.autoloc.entities.enums.StatutVehicule statut) {
+        return vehiculeService.rechercherParStatutTriesParTarif(statut);
+    }}

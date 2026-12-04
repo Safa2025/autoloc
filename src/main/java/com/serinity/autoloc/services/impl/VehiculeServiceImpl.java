@@ -89,4 +89,28 @@ public class VehiculeServiceImpl implements IVehiculeService {
         System.out.println("Date de génération : " + date);
         System.out.println("=================================");
     }
-}
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContaining(chaine);
+    }
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherTarifSuperieur(java.math.BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParMarqueEtStatut(String marque, com.serinity.autoloc.entities.enums.StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParStatutTriesParTarif(com.serinity.autoloc.entities.enums.StatutVehicule statut) {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(statut);
+    }}
