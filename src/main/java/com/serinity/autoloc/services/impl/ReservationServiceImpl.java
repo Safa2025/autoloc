@@ -39,4 +39,8 @@ public class ReservationServiceImpl implements IReservationService {
         reservationRepository.deleteById(idReservation);
     }
 
-}
+
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Reservation> getReservationsByClient(Long idClient) {
+        return reservationRepository.getReservationsByClient(idClient);
+    }}

@@ -39,4 +39,8 @@ public class ClientServiceImpl implements IClientService {
         clientRepository.deleteById(idClient);
     }
 
-}
+
+    @Override
+    public java.util.List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }}

@@ -38,4 +38,8 @@ public class ClientController {
         return clientService.consulterClients();
     }
 
-}
+
+    @GetMapping("/count-reservations")
+    public java.util.List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
+    }}

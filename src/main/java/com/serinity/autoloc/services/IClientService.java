@@ -9,4 +9,5 @@ public interface IClientService {
     List<Client> consulterClients();
     Client consulterClientById(Long idClient);
     void supprimerClient(Long idClient);
-}
+
+    java.util.List<Object[]> countReservationsByClient();}

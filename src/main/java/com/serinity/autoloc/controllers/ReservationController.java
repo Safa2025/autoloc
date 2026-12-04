@@ -38,4 +38,8 @@ public class ReservationController {
         return reservationService.consulterReservations();
     }
 
-}
+
+    @GetMapping("/client/{idClient}")
+    public java.util.List<com.serinity.autoloc.entities.Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }}

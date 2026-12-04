@@ -9,4 +9,5 @@ public interface IReservationService {
     List<Reservation> consulterReservations();
     Reservation consulterReservationByID(Long idReservation);
     void supprimerReservation(Long idReservation);
-}
+
+    java.util.List<com.serinity.autoloc.entities.Reservation> getReservationsByClient(Long idClient);}

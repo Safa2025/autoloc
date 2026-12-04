@@ -76,4 +76,8 @@ public class VehiculeController {
     @GetMapping("/statut/{statut}/tri-tarif")
     public java.util.List<Vehicule> statutTriesParTarif(@PathVariable com.serinity.autoloc.entities.enums.StatutVehicule statut) {
         return vehiculeService.rechercherParStatutTriesParTarif(statut);
+    }
+    @GetMapping("/agence/{idAgence}")
+    public java.util.List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
     }}

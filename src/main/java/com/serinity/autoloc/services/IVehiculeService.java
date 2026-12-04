@@ -20,4 +20,5 @@ public interface IVehiculeService {
 
     java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParMarqueEtStatut(String marque, com.serinity.autoloc.entities.enums.StatutVehicule statut);
 
-    java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParStatutTriesParTarif(com.serinity.autoloc.entities.enums.StatutVehicule statut);}
+    java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParStatutTriesParTarif(com.serinity.autoloc.entities.enums.StatutVehicule statut);
+    java.util.List<com.serinity.autoloc.entities.Vehicule> getVehiculesByAgence(Long idAgence);}

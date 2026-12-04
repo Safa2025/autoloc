@@ -58,4 +58,8 @@ public class AgenceServiceImpl implements IAgenceService {
         System.out.println("[" + date + "] Vérification des agences");
         System.out.println("Nombre total d'agences : " + agences.size());
     }
-}
+
+    @Override
+    public java.util.List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }}

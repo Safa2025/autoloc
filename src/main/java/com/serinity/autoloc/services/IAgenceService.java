@@ -10,4 +10,5 @@ public interface IAgenceService {
     Agence consulterAgenceById(Long idAgence);
     void supprimerAgence(Long idAgence);
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
-}
+
+    java.util.List<Object[]> countVehiculesByAgence();}

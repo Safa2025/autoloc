@@ -113,4 +113,8 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public java.util.List<com.serinity.autoloc.entities.Vehicule> rechercherParStatutTriesParTarif(com.serinity.autoloc.entities.enums.StatutVehicule statut) {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(statut);
+    }
+    @Override
+    public java.util.List<com.serinity.autoloc.entities.Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
     }}
