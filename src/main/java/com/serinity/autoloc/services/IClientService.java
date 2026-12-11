@@ -1,13 +1,15 @@
 package com.serinity.autoloc.services;
 
-import com.serinity.autoloc.entities.Client;
+import com.serinity.autoloc.dto.ClientRequestDto;
+import com.serinity.autoloc.dto.ClientResponseDto;
+
 import java.util.List;
 
 public interface IClientService {
-    Client ajouterClient(Client client);
-    Client modifierClient(Client client);
-    List<Client> consulterClients();
-    Client consulterClientById(Long idClient);
+    ClientResponseDto ajouterClient(ClientRequestDto dto);
+    ClientResponseDto modifierClient(Long idClient, ClientRequestDto dto);
+    List<ClientResponseDto> consulterClients();
+    ClientResponseDto consulterClientById(Long idClient);
     void supprimerClient(Long idClient);
-
-    java.util.List<Object[]> countReservationsByClient();}
+    List<Object[]> countReservationsByClient();
+}

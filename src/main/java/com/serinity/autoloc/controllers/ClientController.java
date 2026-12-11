@@ -1,8 +1,11 @@
 package com.serinity.autoloc.controllers;
 
-import com.serinity.autoloc.entities.Client;
+import com.serinity.autoloc.dto.ClientRequestDto;
+import com.serinity.autoloc.dto.ClientResponseDto;
 import com.serinity.autoloc.services.IClientService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,8 +17,24 @@ public class ClientController {
     private final IClientService clientService;
 
     @PostMapping("/ajouter")
-    public Client ajouterClient(@RequestBody Client client) {
-        return clientService.ajouterClient(client);
+    @ResponseStatus(HttpStatus.CREATED)
+    public ClientResponseDto ajouterClient(@Valid @RequestBody ClientRequestDto dto) {
+        return clientService.ajouterClient(dto);
+    }
+
+    @GetMapping("/getbyId/{idClient}")
+    public ClientResponseDto consulterClientById(@PathVariable Long idClient) {
+        return clientService.consulterClientById(idClient);
+    }
+
+    @GetMapping
+    public List<ClientResponseDto> consulterClients() {
+        return clientService.consulterClients();
+    }
+
+    @PutMapping("/modifier/{idClient}")
+    public ClientResponseDto modifierClient(@PathVariable Long idClient, @Valid @RequestBody ClientRequestDto dto) {
+        return clientService.modifierClient(idClient, dto);
     }
 
     @DeleteMapping("/supprimer/{idClient}")
@@ -23,23 +42,8 @@ public class ClientController {
         clientService.supprimerClient(idClient);
     }
 
-    @GetMapping("/getbyId/{idClient}")
-    public Client consulterClientById(@PathVariable Long idClient) {
-        return clientService.consulterClientById(idClient);
-    }
-
-    @PutMapping
-    public Client modifierClient(@RequestBody Client client) {
-        return clientService.modifierClient(client);
-    }
-
-    @GetMapping
-    public List<Client> consulterClients() {
-        return clientService.consulterClients();
-    }
-
-
     @GetMapping("/count-reservations")
-    public java.util.List<Object[]> countReservationsByClient() {
+    public List<Object[]> countReservationsByClient() {
         return clientService.countReservationsByClient();
-    }}
+    }
+}
